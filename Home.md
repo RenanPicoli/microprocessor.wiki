@@ -15,17 +15,17 @@ small and simple MIPS processor, written in VHDL
 
 # Supported instructions
 
-|opcode | ALUOp |operation| funct |ALU function|ALU control|
-|:-----:|:-----:|:-------:|:-----:|:----------:|:---------:|
-|  lw   |   00  |load word|XXXXXX |   add      |   0010    |
-|  sw   |   00  |store word|XXXXXX|   add      |   0010    |
-|  beq  |   01  |branch equal|XXXXXX| subtract |   0110    |
-|  jmp  |   XX  |  jump   |XXXXXX |   *none*   |   XXXX    |
-|  addi |   00  |add immediate|XXXXXX|  add    |   0010    | 
-|R-type |   10  |  add    |100000 |   add      |   0010    |
-|       |       |subtract |100010 |  subtract  |   0110    |
-|       |       |   and   |100100 |    and     |   0000    |
-|       |       |    or   |100101 |    or      |   0001    |
-|       |       |   xor   |100111 |    xor     |   0011    |
-|       |       |   nor   |101000 |    nor     |   1100    |
-|     |      |set-on-less-than|101010|set-on-less-than|0111|
+|opcode | ALUOp |operation| funct |ALU function|ALU control|tested?|
+|:-----:|:-----:|:-------:|:-----:|:----------:|:---------:|:-----:|
+|  lw   |   00  |load word|XXXXXX |   add      |   0010    |  yes  |
+|  sw   |   00  |store word|XXXXXX|   add      |   0010    |  no   |
+|  beq  |   01  |branch equal|XXXXXX| subtract |   0110    |  yes  |
+|  jmp  |   XX  |  jump   |XXXXXX |   *none*   |   XXXX    |  yes  |
+|  addi |   00  |add immediate|XXXXXX|  add    |   0010    |  yes  |
+|R-type |   10  |  add    |100000 |   add      |   0010    |  no   |
+|       |       |subtract |100010 |  subtract  |   0110    |  no   |
+|       |       |   and   |100100 |    and     |   0000    |  no   |
+|       |       |    or   |100101 |    or      |   0001    |  no   |
+|       |       |   xor   |100111 |    xor     |   0011    |  no   |
+|       |       |   nor   |101000 |    nor     |   1100    |  no   |
+|     |      |set-on-less-than|101010|set-on-less-than|0111|  no   |
