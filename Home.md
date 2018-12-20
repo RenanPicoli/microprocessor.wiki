@@ -27,4 +27,5 @@ small and simple MIPS processor, written in VHDL
 |       |       |   and   |100100 |    and     |   0000    |
 |       |       |    or   |100101 |    or      |   0001    |
 |       |       |   xor   |100111 |    xor     |   0011    |
+|       |       |   nor   |101000 |    nor     |   1100    |
 |     |      |set-on-less-than|101010|set-on-less-than|0111|
