@@ -1,0 +1,29 @@
+# microprocessor
+small and simple MIPS processor, written in VHDL
+
+* Single cycle datapath.
+
+* It fetches instructions during rinsig edge of clock, accesses register file, perform operations and accesses a D-cache (mini_ram), during the falling edge it will update the register file.
+
+* First version was based upon the slides used in EE375 - Computer Architecture w/ microcontrollers, wich I took at West Point during my exchange in 2017.
+
+* Now, I am beginning to add instructions 
+
+* My project is built inside Quartus Prime Lite and I am using Modelsim for simulation (although I did not get the processor to work in simulation).
+
+* I am using Altera DE2-115 board for the tests.
+
+# Supported instructions
+
+|opcode | ALUOp |operation| funct |ALU function|ALU control|
+|:-----:|:-----:|:-------:|:-----:|:----------:|:---------:|
+|  lw   |   00  |load word|XXXXXX |   add      |   0010    |
+|  sw   |   00  |store word|XXXXXX|   add      |   0010    |
+|  beq  |   01  |branch equal|XXXXXX| subtract |   0110    |
+|  jmp  |   XX  |  jump   |XXXXXX |    none    |   XXXX    |
+|  addi |   00  |add immediate|XXXXXX|  add    |   0010    | 
+|R-type |   10  |  add    |100000 |   add      |   0010    |
+|       |       |subtract |100010 |  subtract  |   0110    |
+|       |       |   and   |100100 |    and     |   0000    |
+|       |       |    or   |100101 |    or      |   0001    |
+|     |      |set-on-less-than|101010|set-on-less-than|0111|
