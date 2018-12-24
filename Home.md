@@ -17,11 +17,11 @@ small and simple MIPS processor, written in VHDL
 
 |opcode | ALUOp |operation| funct |ALU function|ALU control|tested?|
 |:-----:|:-----:|:-------:|:-----:|:----------:|:---------:|:-----:|
-|  lw   100011|   00  |load word|XXXXXX |   add      |   0010    |  yes  |
-|  sw   101011|   00  |store word|XXXXXX|   add      |   0010    |  no   |
-|  beq  000100|   01  |branch equal|XXXXXX| subtract |   0110    |  yes  |
-|  jmp  000010|   XX  |  jump   |XXXXXX |   *none*   |   XXXX    |  yes  |
-|  addi 001000|   00  |add immediate|XXXXXX|  add    |   0010    |  yes  |
+|  lw        100011|   00  |load word|XXXXXX |   add      |   0010    |  yes  |
+|  sw        101011|   00  |store word|XXXXXX|   add      |   0010    |  no   |
+|  beq       000100|   01  |branch equal|XXXXXX| subtract |   0110    |  yes  |
+|  jmp       000010|   XX  |  jump   |XXXXXX |   *none*   |   XXXX    |  yes  |
+|  addi      001000|   00  |add immediate|XXXXXX|  add    |   0010    |  yes  |
 |R-type 000000|   10  |  add    |100000 |   add      |   0010    |  no   |
 |       |       |subtract |100010 |  subtract  |   0110    |  no   |
 |       |       |   and   |100100 |    and     |   0000    |  no   |
