@@ -24,7 +24,7 @@ small and simple MIPS processor, written in VHDL
 |  addi <br> 001000|   11  |add immediate|XXXXXX|  add    |   0010    |  yes  |
 |  subi <br> 001001|  11 |subtract immediate|XXXXXX|subtract|   0110  |  yes  |
 |  andi <br> 000011|  11 |and immediate|XXXXXX|  and    |   0000    |  yes |
-|  ori <br> 000001 |  11 |or immediate|XXXXXX|  or    |   0001    |  no  |
+|  ori <br> 000001 |  11 |or immediate|XXXXXX|  or    |   0001    |  yes |
 |  xori <br> 010000|  11 |xor immediate|XXXXXX|  xor    |   0011    |  yes |
 |  nori <br> 010100|  11 |nor immediate|XXXXXX|  nor    |   1100    |  no  |
 |  slti <br> 010101|  11 |ste-on-less-than immediate|XXXXXX|set-on-less-than| 0111 |  no  |
