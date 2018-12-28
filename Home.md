@@ -22,7 +22,7 @@ small and simple MIPS processor, written in VHDL
 |  beq <br> 000100|   01  |branch equal|XXXXXX| subtract |   0110    |  yes  |
 |  jmp <br> 000010|   XX  |  jump   |XXXXXX |   *none*   |   XXXX    |  yes  |
 |  addi <br> 001000|   11  |add immediate|XXXXXX|  add    |   0010    |  yes  |
-|  subi <br> 001001|  11 |subtract immediate|XXXXXX|subtract|   0110  |  no  |
+|  subi <br> 001001|  11 |subtract immediate|XXXXXX|subtract|   0110  |  yes  |
 |  andi <br> 000011|  11 |and immediate|XXXXXX|  and    |   0000    |  no  |
 |  ori <br> 000001 |  11 |or immediate|XXXXXX|  or    |   0001    |  no  |
 |  xori <br> 010000|  11 |xor immediate|XXXXXX|  xor    |   0011    |  yes |
