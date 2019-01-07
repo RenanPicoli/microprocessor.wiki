@@ -28,8 +28,8 @@ small and simple MIPS processor, written in VHDL
 |  xori <br> 010000|  11 |xor immediate|XXXXXX|  xor    |   0011    |  yes |
 |  nori <br> 010100|  11 |nor immediate|XXXXXX|  nor    |   1100    |  yes |
 |  slti <br> 010101|  11 |ste-on-less-than immediate<br>(treats operands as unsigned)|XXXXXX|set-on-less-than| 0111 |  yes |
-|R-type <br> 000000|   10  |  add    |100000 |   add      |   0010    |  no   |
-|       |       |subtract |100010 |  subtract  |   0110    |  no   |
+|R-type <br> 000000|   10  |  add    |100000 |   add      |   0010    |  yes  |
+|       |       |subtract |100010 |  subtract  |   0110    |  yes  |
 |       |       |   and   |100100 |    and     |   0000    |  no   |
 |       |       |    or   |100101 |    or      |   0001    |  no   |
 |       |       |   xor   |100111 |    xor     |   0011    |  no   |
