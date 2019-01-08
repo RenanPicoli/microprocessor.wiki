@@ -32,6 +32,6 @@ small and simple MIPS processor, written in VHDL
 |       |       |subtract |100010 |  subtract  |   0110    |  yes  |
 |       |       |   and   |100100 |    and     |   0000    |  yes  |
 |       |       |    or   |100101 |    or      |   0001    |  no   |
-|       |       |   xor   |100111 |    xor     |   0011    |  no   |
+|       |       |   xor   |100111 |    xor     |   0011    |  yes  |
 |       |       |   nor   |101000 |    nor     |   1100    |  no   |
 |     |      |set-on-less-than<br>(treats operands as unsigned)|101010|set-on-less-than|0111|  no   |
