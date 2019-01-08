@@ -5,7 +5,7 @@ small and simple MIPS processor, written in VHDL
 
 * ALU operands and addresses are 32 bit.
 
-* All addresses point to a single **byte**, but memory is read in 32 bit words, so some bits are always zero. 
+* All addresses point to a single **byte**, but memories are read in 32 bit words, so the last 2 bits of addresses are always zero. 
 
 * It fetches instructions during rinsig edge of clock, accesses register file, perform operations and accesses a D-cache (mini_ram), during the falling edge it will update the register file or the D-cache.
 
