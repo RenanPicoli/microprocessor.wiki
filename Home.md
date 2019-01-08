@@ -3,11 +3,11 @@ small and simple MIPS processor, written in VHDL
 
 * Single cycle datapath.
 
-* It fetches instructions during rinsig edge of clock, accesses register file, perform operations and accesses a D-cache (mini_ram), during the falling edge it will update the register file.
+* It fetches instructions during rinsig edge of clock, accesses register file, perform operations and accesses a D-cache (mini_ram), during the falling edge it will update the register file or the D-cache.
 
 * First version was based upon the slides used in EE375 - Computer Architecture w/ microcontrollers, wich I took at West Point during my exchange in 2017.
 
-* Now, I am beginning to add instructions 
+* I added some instructions to operate on immediates. 
 
 * My project is built inside Quartus Prime Lite and I am using Modelsim for simulation (although I did not get the processor to work in simulation).
 
