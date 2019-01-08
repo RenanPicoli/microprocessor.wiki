@@ -7,7 +7,9 @@ small and simple MIPS processor, written in VHDL
 
 * First version was based upon the slides used in EE375 - Computer Architecture w/ microcontrollers, wich I took at West Point during my exchange in 2017.
 
-* I added some instructions to operate on immediates. 
+* I added some instructions to operate on immediates.
+
+* It is important to note that instructions that read and write the same register should not be followed by instructions that check for ALU flags since the ALU's operand and result will change after the falling edge of the first instruction. 
 
 * My project is built inside Quartus Prime Lite and I am using Modelsim for simulation (although I did not get the processor to work in simulation).
 
