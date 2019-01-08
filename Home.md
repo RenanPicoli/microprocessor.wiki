@@ -3,11 +3,15 @@ small and simple MIPS processor, written in VHDL
 
 * Single cycle datapath.
 
+* ALU operands and addresses are 32 bit.
+
+* All addresses point to a single **byte**, but memory is read in 32 bit words, so some bits are always zero. 
+
 * It fetches instructions during rinsig edge of clock, accesses register file, perform operations and accesses a D-cache (mini_ram), during the falling edge it will update the register file or the D-cache.
 
 * First version was based upon the slides used in EE375 - Computer Architecture w/ microcontrollers, wich I took at West Point during my exchange in 2017.
 
-* I added some instructions to operate on immediates.
+* I added some instructions to operate on immediates (16 bits).
 
 * **It is important to note that instructions that read and write the same register SHOULD NOT be followed by instructions that check for ALU flags since the ALU's operand and result will change after the falling edge of the first instruction.** 
 
