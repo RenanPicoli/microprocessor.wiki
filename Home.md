@@ -41,3 +41,11 @@ small and simple MIPS processor, written in VHDL
 |       |       |   xor   |100111 |    xor     |   0011    |  yes  |
 |       |       |   nor   |101000 |    nor     |   1100    |  yes  |
 |     |      |set-on-less-than<br>(treats operands as unsigned)|101010|set-on-less-than|0111|  yes  |
+
+# Possible improvements
+
+* Adding a FPU (single precision).
+* Adding support for function calls (stack register, call, ret).
+* Adition of IRQ line(s).
+* Expansion of datapath and FPU to 64 bits.
+* Pipelining.
