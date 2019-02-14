@@ -26,6 +26,7 @@ small and simple MIPS processor, written in VHDL
 |  lw <br> 100011|   00  |load word|XXXXXX |   add      |   0010    |  yes   |
 |  sw <br> 101011|   00  |store word|XXXXXX|   add      |   0010    |  yes   |
 |  beq <br> 000100|   01  |branch equal|XXXXXX| subtract |   0110    |  yes  |
+|  mult <br> |   01  |unsigned <br> multiplication|XXXXXX| multiplication |   1000  |  no  |
 |  jmp <br> 000010|   XX  |  jump   |XXXXXX |   *none*   |   XXXX    |  yes  |
 |  addi <br> 001000|   11  |add immediate|XXXXXX|  add    |   0010    |  yes  |
 |  subi <br> 001001|  11 |subtract immediate|XXXXXX|subtract|   0110  |  yes  |
