@@ -27,7 +27,7 @@ small and simple MIPS processor, written in VHDL
 |  sw <br> 101011|   00  |store word|XXXXXX|   add      |   0010    |  yes   |
 |  beq <br> 000100|   01  |branch equal|XXXXXX| subtract |   0110    |  yes  |
 |  mult <br> 000101|  11  |unsigned <br> multiplication|XXXXXX| multiplication |   1000  |  yes |
-|  imul <br> 001101|  11  |signed <br> multiplication|XXXXXX| multiplication |   1011  |  no  |
+|  imul <br> 001101|  11  |signed <br> multiplication|XXXXXX| multiplication |   1011  |  yes |
 |  mflo <br> 100101|  11  |move from lo to register|XXXXXX |   pass lo     |  1010  |  yes   |
 |  mfhi <br> 101101|  11  |move from hi to register|XXXXXX |   pass hi     |  1001  |  yes   |
 |  jmp <br> 000010|   XX  |  jump   |XXXXXX |   *none*   |   XXXX    |  yes  |
