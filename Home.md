@@ -15,6 +15,8 @@ small and simple MIPS processor, written in VHDL
 
 * **It is important to note that instructions that read and write the same register SHOULD NOT be followed by instructions that check for ALU flags since the ALU's operand and result will change after the falling edge of the first instruction.** 
 
+* I added a 32-bit single cycle multiplier, in order to provide **mult** and **imul** instructions (unsigned and signed multiplication, respectively). The 64-bit result is stored in two 32-bit registers: **hi** (upper half) and **lo** (lower half) and can be retrieved with instructions **mflo** (move from lo to an ordinary register) and **mfhi** (move from hi to an ordinary register).
+
 * My project is built inside Quartus Prime Lite and I am using Modelsim for simulation.
 
 * I am using Altera DE2-115 board for the tests.
