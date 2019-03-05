@@ -11,6 +11,8 @@ small and simple MIPS processor, written in VHDL
 
 * First version was based upon the slides used in EE375 - Computer Architecture w/ microcontrollers, wich I took at West Point during my exchange in 2017.
 
+* After finishing the first version (general-purpose processor), I decided to upgrade the design foccusing on its application to control or signal processing. Therefore, **what I am building is some kind of cpu for a DSP or microcontroller**.
+
 * I added some instructions to operate on immediates (16 bits).
 
 * **It is important to note that instructions that read and write the same register SHOULD NOT be followed by instructions that check for ALU flags since the ALU's operand and result will change after the falling edge of the first instruction.** 
