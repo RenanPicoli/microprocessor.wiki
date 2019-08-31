@@ -77,6 +77,11 @@ small and simple MIPS processor, written in VHDL
 |       |       |   xor   |100111 |    xor     |   0011    |  yes  |
 |       |       |   nor   |101000 |    nor     |   1100    |  yes  |
 |     |      |set-on-less-than<br>(treats operands as unsigned)|101010|set-on-less-than|0111|  yes  |
+|     |      |floating point addition<br>(fadd)|000000| *none* | XXXX |  no  |
+|     |      |floating point subtraction<br>(fsub)|000010| *none* | XXXX |  no  |
+|     |      |floating point multiplication<br>(fmul)|000001| *none* | XXXX |  no  |
+|     |      |floating point division<br>(fdiv)|000011| *none* | XXXX |  no  |
+
 
 # Possible improvements
 
