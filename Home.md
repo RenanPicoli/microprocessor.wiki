@@ -25,6 +25,34 @@ small and simple MIPS processor, written in VHDL
 
 # Supported instructions
 
+## Instruction formats:
+
+### R-type:
+
+| 0 | rs | rt | rd | shamt | funct |
+|:-----:|:-----:|:-------:|:-----:|:----------:|:---------:|
+| 31:26 | 25:21 | 20:16 | 15:11 | 10:6 | 5:0 |
+
+### Load/store:
+
+| 35 or 43 | rs | rt | address |
+|:-----:|:-----:|:-------:|:-----:|
+| 31:26 | 25:21 | 20:16 | 15:0 |
+
+### Branch:
+
+| 4 | rs | rt | address |
+|:-----:|:-----:|:-------:|:-----:|
+| 31:26 | 25:21 | 20:16 | 15:0 |
+
+### Jump:
+
+| 2 | address |
+|:-----:|:-----:|
+| 31:26 | 25:0 |
+
+## Instuctions:
+
 |opcode | ALUOp |operation| funct |ALU function|ALU control|tested?|
 |:-----:|:-----:|:-------:|:-----:|:----------:|:---------:|:-----:|
 |  lw <br> 100011|   00  |load word|XXXXXX |   add      |   0010    |  yes   |
