@@ -19,6 +19,8 @@ small and simple MIPS processor, written in VHDL
 
 * I added a 32-bit single cycle multiplier, in order to provide **mult** and **imul** instructions (unsigned and signed multiplication, respectively). The 64-bit result is stored in two 32-bit registers: **hi** (upper half) and **lo** (lower half) and can be retrieved with instructions **mflo** (move from lo to an ordinary register) and **mfhi** (move from hi to an ordinary register).
 
+* I added a single precision FPU with 4 operations: addition, subtraction, multiplication, division. Subnormal numbers are **not** supported yet. 
+
 * My project is built inside Quartus Prime Lite and I am using Modelsim for simulation.
 
 * I am using Altera DE2-115 board for the tests.
@@ -85,7 +87,6 @@ small and simple MIPS processor, written in VHDL
 
 # Possible improvements
 
-* Adding a FPU (single precision).
 * Adding support for function calls (stack register, call, ret).
 * Adition of IRQ line(s).
 * Expansion of datapath and FPU to 64 bits.
