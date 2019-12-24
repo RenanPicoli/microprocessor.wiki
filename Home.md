@@ -31,25 +31,25 @@ small and simple MIPS processor, written in VHDL
 
 ### R-type:
 
-| 0 | rs | rt | rd | shamt | funct |
+| 0x0 | rs | rt | rd | shamt | funct |
 |:-----:|:-----:|:-------:|:-----:|:----------:|:---------:|
 | 31:26 | 25:21 | 20:16 | 15:11 | 10:6 | 5:0 |
 
 ### Load/store:
 
-| 35 or 43 | rs | rt | address |
+| 0x35 or 0x43 | rs | rt | address |
 |:-----:|:-----:|:-------:|:-----:|
 | 31:26 | 25:21 | 20:16 | 15:0 |
 
 ### Branch:
 
-| 4 | rs | rt | address |
+| 0x4 | rs | rt | address |
 |:-----:|:-----:|:-------:|:-----:|
 | 31:26 | 25:21 | 20:16 | 15:0 |
 
 ### Jump:
 
-| 2 | address |
+| 0x2 | address |
 |:-----:|:-----:|
 | 31:26 | 25:0 |
 
