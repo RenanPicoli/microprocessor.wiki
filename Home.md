@@ -35,17 +35,13 @@ small and simple MIPS processor, written in VHDL
 |:-----:|:-----:|:-------:|:-----:|:----------:|:---------:|
 | 31:26 | 25:21 | 20:16 | 15:11 | 10:6 | 5:0 |
 
-### Load/store:
+### Halt:
 
-| 0x35 or 0x43 | rs | rt | address |
-|:-----:|:-----:|:-------:|:-----:|
-| 31:26 | 25:21 | 20:16 | 15:0 |
+To-do: disconnect processor clock until some event wakes the processor again
 
-### Branch:
-
-| 0x4 | rs | rt | address |
-|:-----:|:-----:|:-------:|:-----:|
-| 31:26 | 25:21 | 20:16 | 15:0 |
+| 0x1 | unnused (leave it zeroed) |
+|:-----:|:-----:|
+| 31:26 | 25:0 |
 
 ### Jump:
 
@@ -53,18 +49,37 @@ small and simple MIPS processor, written in VHDL
 |:-----:|:-----:|
 | 31:26 | 25:0 |
 
+### Branch:
+
+| 0x4 | rs | rt | address |
+|:-----:|:-----:|:-------:|:-----:|
+| 31:26 | 25:21 | 20:16 | 15:0 |
+
+### Cache_req:
+
+Use this instruction to get the D-cache filled from the fifo in 1 cycle of processor clock 
+
+| 0x5 | unnused (leave it zeroed) |
+|:-----:|:-----:|
+| 31:26 | 25:0 |
+
+### Load/store:
+
+| 0x35 or 0x43 | rs | rt | address |
+|:-----:|:-----:|:-------:|:-----:|
+| 31:26 | 25:21 | 20:16 | 15:0 |
+
+
 ## Instuctions:
 
 |opcode | ALUOp |operation| funct |ALU function|ALU control|tested?|
 |:-----:|:-----:|:-------:|:-----:|:----------:|:---------:|:-----:|
 |  lw <br> 100011|   00  |load word|XXXXXX |   add      |   0010    |  yes   |
 |  sw <br> 101011|   00  |store word|XXXXXX|   add      |   0010    |  yes   |
-|  beq <br> 000100|   01  |branch equal|XXXXXX| subtract |   0110    |  yes  |
 |  mult <br> 000101|  11  |unsigned <br> multiplication|XXXXXX| multiplication |   1000  |  yes |
 |  imul <br> 001101|  11  |signed <br> multiplication|XXXXXX| multiplication |   1011  |  yes |
 |  mflo <br> 100101|  11  |move from lo to register|XXXXXX |   pass lo     |  1010  |  yes   |
 |  mfhi <br> 101101|  11  |move from hi to register|XXXXXX |   pass hi     |  1001  |  yes   |
-|  jmp <br> 000010|   XX  |  jump   |XXXXXX |   *none*   |   XXXX    |  yes  |
 |  addi <br> 001000|   11  |add immediate|XXXXXX|  add    |   0010    |  yes  |
 |  subi <br> 001001|  11 |subtract immediate|XXXXXX|subtract|   0110  |  yes  |
 |  andi <br> 000011|  11 |and immediate|XXXXXX|  and    |   0000    |  yes |
@@ -72,6 +87,10 @@ small and simple MIPS processor, written in VHDL
 |  xori <br> 010000|  11 |xor immediate|XXXXXX|  xor    |   0011    |  yes |
 |  nori <br> 010100|  11 |nor immediate|XXXXXX|  nor    |   1100    |  yes |
 |  slti <br> 010101|  11 |set-on-less-than immediate<br>(treats operands as unsigned)|XXXXXX|set-on-less-than| 0111 |  yes |
+|  cache_req <br> 000101|   XX  |  sends cache request   |XXXXXX |   *none*   |   XXXX    |  no  |
+|  beq <br> 000100|   01  |branch equal|XXXXXX| subtract |   0110    |  yes  |
+|  jmp <br> 000010|   XX  |  jump   |XXXXXX |   *none*   |   XXXX    |  yes  |
+|  halt <br> 000001|   XX  |  halts processor   |XXXXXX |   *none*   |   XXXX    |  no  |
 |R-type <br> 000000|   10  |  add    |100000 |   add      |   0010    |  yes  |
 |       |       |subtract |100010 |  subtract  |   0110    |  yes  |
 |       |       |   and   |100100 |    and     |   0000    |  yes  |
