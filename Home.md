@@ -65,13 +65,6 @@ Use this instruction to get the D-cache filled from the fifo in 1 cycle of proce
 |:-----:|:-----:|
 | 31:26 | 25:0 |
 
-### Filter_write:
-
-updates filter coefficients with values on specific bus
-
-| 0x8 | unnused (leave it zeroed) |
-|:-----:|:-----:|
-| 31:26 | 25:0 |
 
 ### Load/store:
 
@@ -97,7 +90,6 @@ updates filter coefficients with values on specific bus
 |  xori <br> 010000|  11 |xor immediate|XXXXXX|  xor    |   0011    |  yes |
 |  nori <br> 010100|  11 |nor immediate|XXXXXX|  nor    |   1100    |  yes |
 |  slti <br> 010101|  11 |set-on-less-than immediate<br>(treats operands as unsigned)|XXXXXX|set-on-less-than| 0111 |  yes |
-|  filter_write <br> 001000|   XX  |  updates filter <br> coefficients|XXXXXX |   *none*   |   XXXX    |  no  |
 |  cache_req <br> 000111|   XX  |  sends cache request   |XXXXXX |   *none*   |   XXXX    |  no  |
 |  halt <br> 000110|   XX  |  halts processor   |XXXXXX |   *none*   |   XXXX    |  no  |
 |  beq <br> 000100|   01  |branch equal|XXXXXX| subtract |   0110    |  yes  |
