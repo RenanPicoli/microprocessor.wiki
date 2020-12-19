@@ -73,7 +73,7 @@ updates filter coefficients with values on specific bus
 |:-----:|:-----:|
 | 31:26 | 25:0 |
 
-### vmac:
+### Vmac:
 
 enables vectorial mulitply-accumulate operation in specialized peripheral.
 
