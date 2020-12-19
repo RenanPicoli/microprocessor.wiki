@@ -109,8 +109,8 @@ arguments must be stored in VMAC's registers.
 |  slti <br> 010101|  11 |set-on-less-than immediate<br>(treats operands as unsigned)|XXXXXX|set-on-less-than| 0111 |  yes |
 |  filter_write <br> 001110|   XX  |  updates filter <br> coefficients|XXXXXX |   *none*   |   XXXX    |  no  |
 |  vmac <br> 001111|   XX  |  enables <br> multiply-accumulate <br> operation|XXXXXX |   *none*   |   XXXX    |  no  |
-|  cache_req <br> 000111|   XX  |  sends cache request   |XXXXXX |   *none*   |   XXXX    |  no  |
-|  halt <br> 000110|   XX  |  halts processor   |XXXXXX |   *none*   |   XXXX    |  no  |
+|  cache_req <br> 000111|   XX  |  sends cache request   |XXXXXX |   *none*   |   XXXX    |  yes |
+|  halt <br> 000110|   XX  |  halts processor   |XXXXXX |   *none*   |   XXXX    |  yes |
 |  beq <br> 000100|   01  |branch equal|XXXXXX| subtract |   0110    |  yes  |
 |  jmp <br> 000010|   XX  |  jump   |XXXXXX |   *none*   |   XXXX    |  yes  |
 |R-type <br> 000000|   10  |  add    |100000 |   add      |   0010    |  yes  |
