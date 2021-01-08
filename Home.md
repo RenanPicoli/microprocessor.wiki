@@ -115,9 +115,9 @@ arguments must be stored in VMAC's registers.
 |  xori <br> 010000|  11 |xor immediate|XXXXXX|  xor    |   0011    |  yes |
 |  nori <br> 010100|  11 |nor immediate|XXXXXX|  nor    |   1100    |  yes |
 |  slti <br> 010101|  11 |set-on-less-than immediate<br>(treats operands as unsigned)|XXXXXX|set-on-less-than| 0111 |  yes |
-|  iack <br> 001010|   XX  |  sends IACK |XXXXXX |   *none*   |   XXXX    |  no  |
-|  filter_write <br> 001110|   XX  |  updates filter <br> coefficients|XXXXXX |   *none*   |   XXXX    |  no  |
-|  vmac <br> 001111|   XX  |  enables <br> multiply-accumulate <br> operation|XXXXXX |   *none*   |   XXXX    |  no  |
+|  iack <br> 001010|   XX  |  sends IACK |XXXXXX |   *none*   |   XXXX    |  yes |
+|  filter_write <br> 001110|   XX  |  updates filter <br> coefficients|XXXXXX |   *none*   |   XXXX    |  yes |
+|  vmac <br> 001111|   XX  |  enables <br> multiply-accumulate <br> operation|XXXXXX |   *none*   |   XXXX    |  yes |
 |  cache_req <br> 000111|   XX  |  sends cache request   |XXXXXX |   *none*   |   XXXX    |  yes |
 |  halt <br> 000110|   XX  |  halts processor   |XXXXXX |   *none*   |   XXXX    |  yes |
 |  beq <br> 000100|   01  |branch equal|XXXXXX| subtract |   0110    |  yes  |
