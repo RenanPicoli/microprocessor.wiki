@@ -13,7 +13,7 @@ small and simple MIPS-based processor, written in VHDL
 
 * First version was based upon the slides used in EE375 - Computer Architecture w/ microcontrollers, wich I took at West Point during my exchange in 2017.
 
-* After finishing the first version (general-purpose processor), I decided to upgrade the design foccusing on its application to signal processing. Therefore, **what I am building is some kind of cpu for a DSP **.
+* After finishing the first version (general-purpose processor), I decided to upgrade the design foccusing on its application to signal processing. Therefore, **what I am building is some kind of cpu for a DSP**.
 
 * I added some instructions to operate on immediates (16 bits).
 
