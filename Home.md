@@ -22,7 +22,9 @@ small and simple MIPS-based processor, written in VHDL
 * I added a 32-bit single cycle multiplier, in order to provide **mult** and **imul** instructions (unsigned and signed multiplication, respectively). The 64-bit result is stored in two 32-bit registers: **hi** (upper half) and **lo** (lower half) and can be retrieved with instructions **mflo** (move from lo to an ordinary register) and **mfhi** (move from hi to an ordinary register).
 
 * I added a single precision FPU with 4 operations: addition, subtraction, multiplication, division. Subnormal numbers are **not** supported yet.
-* I added a specialized instruction **lvec** for simultaneously move 8 32-bit words from one set of registers to one or more. This is intended to perform in one clock cycle the copy of an array of single precision values to one or more peripherals.
+
+* I added a specialized instruction **lvec** for simultaneously move 8 32-bit words from one set of registers to one or more. This is intended to perform in one clock cycle the copy of an array of single precision values to one or more peripherals. To take perform this operation, a **parallel_load_cache** can be used (supports parallel read and parallel write).
+
 * Interrupts are supported: use the instruction **halt** to freeze processor clock while it waits for a interrupt request. After the IRQ, processor resumes, after the IRQ is serviced, clear the corresponding pending bit(s) and use **iack** to send the interrupt acknowledgement. This processor has a single IRQ line and a single IACK line. Instruction **iret** and **ret** are not supported yet.
 
 * Function calls are **not** suported, since there is no stack pointer.
