@@ -147,4 +147,4 @@ arguments must be stored in VMAC's registers.
 
 * Adding support for function calls (stack register, call, ret).
 * Expansion of datapath and FPU to 64 bits.
-* Pipelining.
+* Pipelining to allow using faster clocks (currently, fpu division is limiting maximum frequency, this could be overcome relaxing the single cycle requirement).
