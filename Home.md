@@ -146,6 +146,5 @@ arguments must be stored in VMAC's registers.
 # Possible improvements
 
 * Adding support for function calls (stack register, call, ret).
-* Adition of IRQ line(s).
 * Expansion of datapath and FPU to 64 bits.
 * Pipelining.
