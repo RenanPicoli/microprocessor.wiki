@@ -107,6 +107,18 @@ arguments must be stored in VMAC's registers.
 |:-----:|:-----:|:-----:|
 | 31:26 | 25:21 | 20:0 |
 
+### Call:
+
+| 0x35 | address |
+|:-----:|:-----:|
+| 31:26 | 25:0 |
+
+### Ret:
+
+| 0x36 | unnused (leave it zeroed) |
+|:-----:|:-----:|
+| 31:26 | 25:0 |
+
 
 ## Instuctions:
 
