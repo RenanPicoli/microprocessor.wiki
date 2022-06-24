@@ -85,14 +85,6 @@ sends a pulse (one clock cycle) on line IACK
 |:-----:|:-----:|
 | 31:26 | 25:0 |
 
-### Filter_write:
-
-updates filter coefficients with values on specific bus
-
-| 0xE | unnused (leave it zeroed) |
-|:-----:|:-----:|
-| 31:26 | 25:0 |
-
 ### Vmac:
 
 enables vectorial mulitply-accumulate operation in specialized peripheral.
@@ -105,9 +97,15 @@ arguments must be stored in VMAC's registers.
 
 ### Load/store:
 
-| 0x35 or 0x43 | rs | rt | address |
+| 0x23 or 0x2B | rs | rt | address |
 |:-----:|:-----:|:-------:|:-----:|
 | 31:26 | 25:21 | 20:16 | 15:0 |
+
+### Push/pop:
+
+| 0x33 or 0x34 | rs | unnused (leave it zeroed) |
+|:-----:|:-----:|:-----:|
+| 31:26 | 25:21 | 20:0 |
 
 
 ## Instuctions:
