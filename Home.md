@@ -103,17 +103,29 @@ arguments must be stored in VMAC's registers.
 
 ### Push/pop:
 
+saves/restores a single word to/from program stack, with push, this word comes from rs, with pop, this word is stored at rs
+
 | 0x33 or 0x34 | rs | unnused (leave it zeroed) |
 |:-----:|:-----:|:-----:|
 | 31:26 | 25:21 | 20:0 |
 
 ### Call:
 
+Automatically saves all program context (GPR's and FP) to their stacks
+
+Saves the next address that would be executed to LR
+
+Jumps to address specified in immediate 
+
 | 0x35 | address |
 |:-----:|:-----:|
 | 31:26 | 25:0 |
 
 ### Ret:
+
+Automatically restores all program context (GPR's and FP) from their stacks
+
+Jumps to address specified in LR 
 
 | 0x36 | unnused (leave it zeroed) |
 |:-----:|:-----:|
@@ -144,6 +156,10 @@ arguments must be stored in VMAC's registers.
 |  halt <br> 000110|   XX  |  halts processor   |XXXXXX |   *none*   |   XXXX    |  yes |
 |  beq <br> 000100|   01  |branch equal|XXXXXX| subtract |   0110    |  yes  |
 |  jmp <br> 000010|   XX  |  jump   |XXXXXX |   *none*   |   XXXX    |  yes  |
+|  push <br> 110011|   XX  |  pushes single register <br> to program stack   |XXXXXX |   *none*   |   XXXX    |  no   |
+|  pop <br> 110100|   XX  |  pops single register <br> from program stack |XXXXXX |   *none*   |   XXXX    |  no   |
+|  call <br> 110101|   XX  |  function call |XXXXXX |   *none*   |   XXXX    |  no   |
+|  ret <br> 110110|   XX  |  function return |XXXXXX |   *none*   |   XXXX    |  no   |
 |R-type <br> 000000|   10  |  add    |100000 |   add      |   0010    |  yes  |
 |       |       |subtract |100010 |  subtract  |   0110    |  yes  |
 |       |       |   and   |100100 |    and     |   0000    |  yes  |
