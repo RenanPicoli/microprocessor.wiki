@@ -115,7 +115,7 @@ Automatically saves all program context (GPR's and FP) to their stacks
 
 Saves the next address that would be executed to LR
 
-Jumps to address specified in immediate 
+Jumps to instruction number specified in immediate 
 
 | 0x35 | address |
 |:-----:|:-----:|
@@ -127,7 +127,39 @@ Automatically restores all program context (GPR's and FP) from their stacks
 
 Jumps to address specified in LR 
 
+Saves return value from program stack to RV
+
 | 0x36 | unnused (leave it zeroed) |
+|:-----:|:-----:|
+| 31:26 | 25:0 |
+
+### Iret:
+
+Returns form interrupt handler
+
+Automatically restores all program context (GPR's and FP) from their stacks
+
+Jumps to address specified in LR 
+
+Does not saves return value to RV
+
+| 0x37 | unnused (leave it zeroed) |
+|:-----:|:-----:|
+| 31:26 | 25:0 |
+
+### ldfp/ldrv:
+
+stores FP (frame pointer) or RV (return value) to register rs
+
+| 0x30 or 0x31 | rs | unnused (leave it zeroed) |
+|:-----:|:-----:|:-----:|
+| 31:26 | 25:21 | 20:0 |
+
+### addsp:
+
+SP (stack pointer) is added to immediate (two's complement)
+
+| 0x32 | immediate |
 |:-----:|:-----:|
 | 31:26 | 25:0 |
 
@@ -160,6 +192,10 @@ Jumps to address specified in LR
 |  pop <br> 110100|   XX  |  pops single register <br> from program stack |XXXXXX |   *none*   |   XXXX    |  no   |
 |  call <br> 110101|   XX  |  function call |XXXXXX |   *none*   |   XXXX    |  no   |
 |  ret <br> 110110|   XX  |  function return |XXXXXX |   *none*   |   XXXX    |  no   |
+|  iret <br> 110111|   XX  |  IRQ handler return |XXXXXX |   *none*   |   XXXX    |  no   |
+|  ldfp <br> 110000|   XX  |  copy FP to register |XXXXXX |   *none*   |   XXXX    |  no   |
+|  ldrv <br> 110001|   XX  |  copy RV to register |XXXXXX |   *none*   |   XXXX    |  no   |
+|  addsp <br> 110010|   XX  |  add immediate to SP |XXXXXX |   *none*   |   XXXX    |  no   |
 |R-type <br> 000000|   10  |  add    |100000 |   add      |   0010    |  yes  |
 |       |       |subtract |100010 |  subtract  |   0110    |  yes  |
 |       |       |   and   |100100 |    and     |   0000    |  yes  |
