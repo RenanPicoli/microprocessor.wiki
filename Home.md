@@ -11,7 +11,7 @@ small and simple MIPS-based processor, written in VHDL
 
 * Internally, all addresses point to a single **byte**, but memory is read in 32 bit words, so the last 2 bits of addresses are always zero. It might be implemented in the future a instruction to extract individual bytes of a word.
 
-* It fetches instructions during rinsig edge of clock, accesses register file, perform operations and accesses a D-cache (mini_ram), during the falling edge it will write on register file, D-cache or memory-mapped peripherals.
+* It fetches instructions during rinsig edge of clock, accesses register file, perform operations and accesses a D-cache (mini_ram), and write on register file, D-cache or memory-mapped peripherals next rising edge.
 
 * First version was based upon the slides used in EE375 - Computer Architecture w/ microcontrollers, wich I took at West Point during my exchange in 2017.
 
@@ -29,9 +29,15 @@ small and simple MIPS-based processor, written in VHDL
 
 * I added a specialized instruction **lvec** for simultaneously move 8 32-bit words from one set of registers to one or more. This is intended to perform in one clock cycle the copy of an array of single precision values to one or more peripherals. To take perform this operation, a **parallel_load_cache** can be used (supports parallel read and parallel write).
 
-* Interrupts are supported: use the instruction **halt** to freeze processor clock while it waits for a interrupt request. After the IRQ, processor resumes, after the IRQ is serviced, clear the corresponding pending bit(s) and use **iack** to send the interrupt acknowledgement. This processor has a single IRQ line and a single IACK line. Instruction **iret** and **ret** are not supported yet.
+* Interrupts are supported: use the instruction **halt** to freeze processor clock while it waits for a interrupt request. After the IRQ, processor resumes, after the IRQ is serviced, clear the corresponding pending bit(s) and use **iack** to send the interrupt acknowledgement. This processor has a single IRQ line and a single IACK line. Instruction **iret** is not supported yet.
 
-* Function calls are **not** suported, since there is no stack pointer.
+* Beggining to add support to function calls. Has a stack pointer (SP), frame pointer (FP), return value (RV) and link register (LR) in separate registers (SP is internal to the program stack).
+
+* After instruction **call** the general purpose registers (GPR's) are automatically saved in one cycle (each GPR has its own stack inside register file). After instruction **ret**, all GPR's are retsored in one cycle. All function parameters are passed through the program stack. Return value (or pointer to it) is passed to the caller through the stack (automatically saved to RV after **ret**). TO-DO: document calling convention.
+
+* A instruction addsp was included to allow SP manipulation (adding or subtracting to create space for function variables)
+
+* All stacks are descending. Program stack is also memory-mapped.
 
 * Another specialized instruction is **vmac**. This instruction sends a signal to an external peripheral (VMAC, refer to https://github.com/RenanPicoli/processor_demo/wiki), this enables to perform multiply-and-accumulate instruction to 8 single precision floating point values, in a single clock cycle.
 
