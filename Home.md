@@ -217,6 +217,5 @@ SP (stack pointer) is added to immediate (two's complement)
 
 # Possible improvements
 
-* Adding support for function calls (stack register, call, ret).
-* Expansion of datapath and FPU to 64 bits.
 * Pipelining to allow using faster clocks (currently, fpu division is limiting maximum frequency, this could be overcome relaxing the single cycle requirement).
+* Expansion of datapath and FPU to 64 bits.
