@@ -171,7 +171,7 @@ SP (stack pointer) is added to immediate (two's complement)
 
 ### Addi/subi/andi/ori/xori/nori:
 
-Add regiter with immediate, subtract immediate from register, perform logic and/or/xor/nor of register and immediate, then save in register
+Add regiter rs with immediate, subtract immediate from register rs, perform logic and/or/xor/nor of register rs and immediate, then save in register rt
 
 | 0x8/0x9/0x3/0x1/0x10/0x14 | rs | rt | immediate |
 |:-----:|:-----:|:-------:|:-----:|
