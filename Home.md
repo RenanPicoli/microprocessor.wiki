@@ -173,7 +173,7 @@ SP (stack pointer) is added to immediate (two's complement)
 
 Add regiter with immediate, subtract immediate from register, perform logic and/or/xor/nor of register and immediate, then save in register
 
-| 0x8|0x9|0x3|0x1|0x10|0x14 | rs | rt | immediate |
+| 0x8/0x9/0x3/0x1/0x10/0x14 | rs | rt | immediate |
 |:-----:|:-----:|:-------:|:-----:|
 | 31:26 | 25:21 | 20:16 | 15:0 |
 
