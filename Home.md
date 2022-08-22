@@ -51,11 +51,15 @@ small and simple MIPS-based processor, written in VHDL
 
 ### R-type:
 
+op rs rt rd; *rd <- rs op rt*
+
 | 0x0 | rs | rt | rd | shamt | funct |
 |:-----:|:-----:|:-------:|:-----:|:----------:|:---------:|
 | 31:26 | 25:21 | 20:16 | 15:11 | 10:6 | 5:0 |
 
 ### Jump:
+
+jmp *WORD_NUMBER* | jmp *LABEL_NAME*; *goes to instruction specified by WORD_NUMBER*
 
 | 0x2 | address |
 |:-----:|:-----:|
@@ -63,13 +67,15 @@ small and simple MIPS-based processor, written in VHDL
 
 ### Branch:
 
+beq rs rt *OFFSET*; *if rs==rt then skips OFFSET instructions else goes to next instruction*
+
 | 0x4 | rs | rt | address |
 |:-----:|:-----:|:-------:|:-----:|
 | 31:26 | 25:21 | 20:16 | 15:0 |
 
 ### Halt:
 
-disconnect processor clock until some interrupt wakes the processor again
+halt; *disconnect processor clock until some interrupt wakes the processor again*
 
 | 0x6 | unnused (leave it zeroed) |
 |:-----:|:-----:|
@@ -77,6 +83,7 @@ disconnect processor clock until some interrupt wakes the processor again
 
 ### Lvec:
 
+lvec *SRC_NUMBER* *DST_NUMBER*;
 Use this instruction to get one or more sets of 8 32-bit registers (of peripherals) filled from another set of 8 32-bit registers in 1 cycle of processor clock
 
 | 0x7 | unnused (leave it zeroed) | src | unnused (leave it zeroed) | dst_mask |
@@ -85,7 +92,7 @@ Use this instruction to get one or more sets of 8 32-bit registers (of periphera
 
 ### Iack:
 
-sends a pulse (one clock cycle) on line IACK
+iack; *sends a pulse (one clock cycle) on line IACK*
 
 | 0xA | unnused (leave it zeroed) |
 |:-----:|:-----:|
@@ -93,7 +100,7 @@ sends a pulse (one clock cycle) on line IACK
 
 ### Vmac:
 
-enables vectorial mulitply-accumulate operation in specialized peripheral.
+vmac; *enables vectorial mulitply-accumulate operation in specialized peripheral*
 
 arguments must be stored in VMAC's registers.
 
@@ -103,6 +110,10 @@ arguments must be stored in VMAC's registers.
 
 ### Load/store:
 
+lw [rs + *BYTE_OFFSET*] rt; *rt <- mem[rs + BYTE_OFFSET]*
+
+sw [rs + *BYTE_OFFSET*] rt; *mem[rs + BYTE_OFFSET] <- rt*
+
 | 0x23 or 0x2B | rs | rt | address |
 |:-----:|:-----:|:-------:|:-----:|
 | 31:26 | 25:21 | 20:16 | 15:0 |
@@ -110,6 +121,10 @@ arguments must be stored in VMAC's registers.
 ### Push/pop:
 
 saves/restores a single word to/from program stack, with push, this word comes from rs, with pop, this word is stored at rs
+
+push rs; *saves rs to program stack*
+
+pop rs; *loads rs with program stack output*
 
 | 0x33 or 0x34 | rs | unnused (leave it zeroed) |
 |:-----:|:-----:|:-----:|
@@ -121,7 +136,9 @@ Automatically saves all program context (GPR's and FP) to their stacks
 
 Saves the next address that would be executed to LR
 
-Jumps to instruction number specified in immediate 
+Jumps to instruction number specified in immediate
+
+call *FUNCTION_LABEL* | call *FUNCTION_ADDR*; *calls function specified by address (in instructions)*
 
 | 0x35 | address |
 |:-----:|:-----:|
@@ -134,6 +151,8 @@ Automatically restores all program context (GPR's and FP) from their stacks
 Jumps to address specified in LR 
 
 Saves return value from program stack to RV
+
+ret;
 
 | 0x36 | unnused (leave it zeroed) |
 |:-----:|:-----:|
@@ -149,6 +168,8 @@ Jumps to address specified in LR
 
 Does not saves return value to RV
 
+iret;
+
 | 0x37 | unnused (leave it zeroed) |
 |:-----:|:-----:|
 | 31:26 | 25:0 |
@@ -157,6 +178,10 @@ Does not saves return value to RV
 
 stores FP (frame pointer) or RV (return value) to register rs
 
+ldfp rs | lw [fp] rs; *rs <- FP (frame  pointer)*
+
+ldrv rs | lw [rv] rs; *rs <- RV (return  value)*
+
 | 0x30 or 0x31 | rs | unnused (leave it zeroed) |
 |:-----:|:-----:|:-----:|
 | 31:26 | 25:21 | 20:0 |
@@ -164,6 +189,8 @@ stores FP (frame pointer) or RV (return value) to register rs
 ### addsp:
 
 SP (stack pointer) is added to immediate (two's complement)
+
+addsp *BYTES_INCREMENT* | add sp *BYTES_INCREMENT*; *rs <- FP (frame  pointer)*
 
 | 0x32 | immediate |
 |:-----:|:-----:|
