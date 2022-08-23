@@ -251,6 +251,69 @@ opi rs *IMMEDIATE*; rs <- rs op *IMMEDIATE*
 |     |      |floating point multiplication<br>(fmul)|000001| *none* | XXXX |  yes |
 |     |      |floating point division<br>(fdiv)|000011| *none* | XXXX |  yes |
 
+# Assembly syntax
+
+The assembly file might contain two sections: data and code.
+
+The data section is optional, contains declarations of constants, is preceded by a line containing ".section data". If present, this section must be above the code section.
+
+The code section conatains the instructions, must be preceded by ".section code" if  there is a data secttion. If there is no data section, ".section code" may be omitted.
+
+All instructions and constant declarations must be ended by semi-colon ";"
+
+Constant declarations follow the syntax below:
+
+    CONSTANT_NAME expression;
+
+The expression might be in decimal or hex notation
+
+Example:
+
+    LENGTH 20; decimal base
+    VREF x3F800000; hexadecimal base
+
+Instruction operands are NOT separated by comma ",". Example:
+
+    fmul r9 r8 r10;
+
+Olny single lin comments are allowed, after semi-colon:
+
+    ;comment on
+    ;empty lines
+    add r9 r8 r10;comments after instructions are also good practice!
+
+The code is case-*insensitive*.
+
+Register names are of format r*X*, where *X*  is a natural in decimal base. In this processor *X* is in {0,1,2,...,31}.
+
+"Functions" are preceded by a line consisting of a label followed by colon ":":
+
+my_Func:
+xor r0 r0 r0;
+addi r0 LENGTH;
+...
+
+Bellow we have a example code:
+
+    .section data
+        BASE 20;
+        HEIGHT 30;
+    .section code
+        xor r0 r0 r0;
+        addi r0 BASE;
+        xor r1 r1 r1;
+        addi r1 HEIGHT;
+        push r0; passes 1st argument
+        push r1; passes 2nd argument
+        call FOO;
+        ldrv r2;
+        ret;
+    FOO:
+        pop r1;
+        pop r0;
+        mult r0 r1; [hi lo] <= r0*r1
+        mflo r2; r2 <= lo (discards MSB)
+        ret;
 
 # Possible improvements
 
