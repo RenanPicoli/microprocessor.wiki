@@ -200,7 +200,7 @@ addsp *BYTES_INCREMENT* | add sp *BYTES_INCREMENT*; * SP <- SP + *BYTES_INCREMEN
 
 Add regiter rs with immediate, subtract immediate from register rs, perform logic and/or/xor/nor of register rs and immediate, then save in register rt
 
-opi rs *IMMEDIATE*; rs <- rs op *IMMEDIATE*
+opi rs rt *IMMEDIATE*; rt <- rs op *IMMEDIATE*
 
 | 0x8/0x9/0x3/0x1/0x10/0x14 | rs | rt | immediate |
 |:-----:|:-----:|:-------:|:-----:|
