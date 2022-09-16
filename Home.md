@@ -317,5 +317,5 @@ Bellow we have a example code:
 
 # Possible improvements
 
-* Pipelining to allow using faster clocks (currently, fpu division is limiting maximum frequency, this could be overcome relaxing the single cycle requirement).
+* Pipelining to allow using faster clocks (currently, fpu division is limiting maximum frequency, this could be overcome relaxing the single cycle requirement) or moving the FPU to a peripheral (coprocessor) and using a mechanism to notify the processor that the computation is ready.
 * Expansion of datapath and FPU to 64 bits.
