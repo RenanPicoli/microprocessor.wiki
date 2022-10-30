@@ -3,6 +3,8 @@ small and simple MIPS-based processor, written in VHDL
 
 * Single cycle datapath.
 
+<img src="https://user-images.githubusercontent.com/19754679/198656644-863de509-2e4f-4a0a-afcc-c0e799dcba09.svg" title="setup for demo" width="800">
+
 * Maximum clock frequency is about 4.3 MHz.
 
 * ALU operands and addresses are 32 bit.
