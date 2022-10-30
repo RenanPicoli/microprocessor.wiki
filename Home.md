@@ -13,6 +13,8 @@ small and simple MIPS-based processor, written in VHDL
 
 * It fetches instructions during rinsig edge of clock, accesses register file, perform operations and accesses a D-cache (mini_ram), and write on register file, D-cache or memory-mapped peripherals next rising edge.
 
+<img src="https://user-images.githubusercontent.com/19754679/198856092-e8d61e68-3e1e-44ca-8aeb-7306ec320de7.svg" title="timing model" width="800">
+
 * First version was based upon the slides used in EE375 - Computer Architecture w/ microcontrollers, wich I took at West Point during my exchange in 2017.
 
 * After finishing the first version (general-purpose processor), I decided to upgrade the design foccusing on its application to signal processing. Therefore, **what I am building is some kind of cpu for a DSP**.
