@@ -88,9 +88,9 @@ halt; *disconnect processor clock until some interrupt wakes the processor again
 lvec *SRC_NUMBER* *DST_NUMBER*;
 Use this instruction to get one or more sets of 8 32-bit registers (of peripherals) filled from another set of 8 32-bit registers in 1 cycle of processor clock
 
-| 0x7 | unnused (leave it zeroed) | src | unnused (leave it zeroed) | dst_mask |
-|:-----:|:-----:|:-----:|:-----:|:-----:|
-| 31:26 | 25:11 | 10:8 | 7 | 6:0 |
+| 0x7 | unnused (leave it zeroed) | src | dst_mask |
+|:-----:|:-----:|:-----:|:-----:|
+| 31:26 | 25:11 | 10:8 | 7:0 |
 
 ### Iack:
 
