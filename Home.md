@@ -1,7 +1,7 @@
 # microprocessor
 small and simple MIPS-based processor, written in VHDL
 
-* Single cycle datapath.
+* Single cycle datapath (branch reference-single-cycle) or 2-stage pipeline (default branch main-pipeline).
 
 <img src="https://user-images.githubusercontent.com/19754679/198656644-863de509-2e4f-4a0a-afcc-c0e799dcba09.svg" title="setup for demo" width="800">
 
@@ -13,13 +13,13 @@ small and simple MIPS-based processor, written in VHDL
 
 * Internally, all addresses point to a single **byte**, but memory is read in 32 bit words, so the last 2 bits of addresses inside processor should always be zeroed. It might be implemented in the future a instruction to extract individual bytes of a word.
 
-* It fetches instructions during rinsig edge of clock, accesses register file, perform operations and accesses a D-cache (mini_ram), and write on register file, D-cache or memory-mapped peripherals next rising edge.
+* It fetches instructions during rising edge of clock, accesses register file, perform operations and accesses a D-cache (mini_ram), and write on register file, D-cache or memory-mapped peripherals next rising edge. In the pipelined version, instruction decode, register file read and ALU/FPU operations are executed during the first stage (DE) and memory access and register writeback are performed during second stage (MW).
 
 <img src="https://user-images.githubusercontent.com/19754679/198856092-e8d61e68-3e1e-44ca-8aeb-7306ec320de7.svg" title="timing model" width="800">
 
 * First version was based upon the slides used in EE375 - Computer Architecture w/ microcontrollers (USMA), which is a simplified version of MIPS.
 
-* After finishing the first version (general-purpose processor), I decided to upgrade the design foccusing on its application to signal processing. Therefore, **what I am building is some kind of cpu for a DSP**.
+* After finishing the first version (general-purpose processor), I upgraded the design foccusing on its application to signal processing. Therefore, **what I am building is some kind of cpu for a DSP**.
 
 * I added some instructions to operate on immediates (16 bits).
 
@@ -27,7 +27,7 @@ small and simple MIPS-based processor, written in VHDL
 
 * I added a 32-bit single cycle multiplier, in order to provide **mult** and **imul** instructions (unsigned and signed multiplication, respectively). The 64-bit result is stored in two 32-bit registers: **hi** (upper half) and **lo** (lower half) and can be retrieved with instructions **mflo** (move from lo to an ordinary register) and **mfhi** (move from hi to an ordinary register).
 
-* I added a single precision FPU with 4 operations: addition, subtraction, multiplication, division. Subnormal numbers are **not** supported yet.
+* I added a single precision FPU with 4 operations: addition, subtraction, multiplication, division. Subnormal numbers are **NOT** supported yet.
 
 * I added a specialized instruction **lvec** for simultaneously move 8 32-bit words from one set of registers to one or more. This is intended to perform in one clock cycle the copy of an array of single precision values to one or more peripherals. To take perform this operation, a **parallel_load_cache** can be used (supports parallel read and parallel write).
 
@@ -278,7 +278,7 @@ Instruction operands are NOT separated by comma ",". Example:
 
     fmul r9 r8 r10;
 
-Olny single lin comments are allowed, after semi-colon:
+Only single line comments are allowed, after semi-colon:
 
     ;comment on
     ;empty lines
